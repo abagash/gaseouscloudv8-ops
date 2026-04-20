@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GASEOUS CLOUD v8 — OPS CENTRE</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04070d;--panel:#080d16;--panel2:#0c1220;--border:#131e30;--border2:#1a2a42;--text:#8ea4be;--hi:#c8d8e8;--lo:#3e5068;--green:#00e676;--green2:#00e67622;--amber:#ffab00;--amber2:#ffab0018;--red:#ff3d3d;--red2:#ff3d3d18;--cyan:#00bcd4;--cyan2:#00bcd418;--gold:#d4a017;--gold2:#d4a01718;--blue:#448aff;--blue2:#448aff18;--mono:'IBM Plex Mono',monospace;--sans:'Outfit',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}html{font-size:13px}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);pointer-events:none;z-index:9999}
+.topbar{background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;height:34px;overflow:hidden;position:sticky;top:0;z-index:100}
+.topbar-label{background:var(--green);color:#000;font-weight:700;font-size:.62rem;padding:0 10px;height:100%;display:flex;align-items:center;letter-spacing:.08em;text-transform:uppercase;flex-shrink:0}
+.ticker-wrap{flex:1;overflow:hidden}.ticker{display:flex;gap:36px;animation:ts 55s linear infinite;white-space:nowrap;padding:0 16px}
+@keyframes ts{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ti{font-size:.68rem;color:var(--lo);display:flex;align-items:center;gap:5px}.ti .v{color:var(--hi);font-weight:600}.ti .u{color:var(--green)}.ti .d{color:var(--red)}.ti .s{color:var(--border2)}
+.hdr{padding:8px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);background:var(--panel)}
+.hdr h1{font-family:var(--sans);font-size:1.1rem;font-weight:700;color:var(--green);letter-spacing:.02em;text-shadow:0 0 18px var(--green2)}
+.hdr .m{font-size:.62rem;color:var(--lo);display:flex;gap:10px;align-items:center}
+.nav{display:flex;background:var(--panel);border-bottom:1px solid var(--border);overflow-x:auto}
+.nav button{background:none;border:none;border-bottom:2px solid transparent;color:var(--lo);font-family:var(--mono);font-size:.68rem;font-weight:600;padding:7px 14px;cursor:pointer;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;transition:.15s}
+.nav button:hover{color:var(--text)}.nav button.on{color:var(--green);border-bottom-color:var(--green);text-shadow:0 0 8px var(--green2)}
+.gw{padding:6px}.g{display:grid;gap:5px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.gs2{grid-column:span 2}.gsf{grid-column:1/-1}
+@media(max-width:1100px){.g3,.g4{grid-template-columns:repeat(2,1fr)}.gs2{grid-column:span 2}}
+@media(max-width:700px){.g2,.g3,.g4{grid-template-columns:1fr}.gs2{grid-column:span 1}}
+.P{background:var(--panel);border:1px solid var(--border);border-radius:2px;overflow:hidden}.P:hover{border-color:var(--border2)}
+.Ph{display:flex;justify-content:space-between;align-items:center;padding:6px 9px;background:var(--panel2);border-bottom:1px solid var(--border);min-height:28px}
+.Ph h3{font-family:var(--sans);font-size:.72rem;font-weight:600;color:var(--hi);letter-spacing:.01em}
+.Pb{padding:7px 9px}
+.B{font-size:.55rem;font-weight:700;padding:2px 6px;border-radius:2px;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.Bg{background:var(--green2);color:var(--green);border:1px solid #00e67633}.Ba{background:var(--amber2);color:var(--amber);border:1px solid #ffab0028}
+.Br{background:var(--red2);color:var(--red);border:1px solid #ff3d3d28}.Bc{background:var(--cyan2);color:var(--cyan);border:1px solid #00bcd428}
+.Bgl{background:var(--gold2);color:var(--gold);border:1px solid #d4a01728}.Bb{background:var(--blue2);color:var(--blue);border:1px solid #448aff28}
+.R{display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:.7rem;border-bottom:1px solid #0a1220}.R:last-child{border:none}
+.R .l{color:var(--lo)}.R .v{color:var(--hi);font-weight:500;text-align:right}.vg{color:var(--green)!important}.va{color:var(--amber)!important}.vr{color:var(--red)!important}.vc{color:var(--cyan)!important}.vgl{color:var(--gold)!important}
+.A{padding:4px 7px;font-size:.62rem;line-height:1.45;border-left:2px solid;margin-top:5px;background:#060a12;border-radius:0 2px 2px 0}.A b{color:var(--hi)}
+.Ag{border-color:var(--green);color:var(--green)}.Aa{border-color:var(--amber);color:var(--amber)}.Ar{border-color:var(--red);color:var(--red)}.Ac{border-color:var(--cyan);color:var(--cyan)}.Agl{border-color:var(--gold);color:var(--gold)}
+.T{width:100%;border-collapse:collapse;font-size:.66rem}.T th{text-align:left;padding:3px 5px;font-size:.56rem;text-transform:uppercase;letter-spacing:.07em;color:var(--lo);border-bottom:1px solid var(--border);font-weight:600}
+.T td{padding:3px 5px;border-bottom:1px solid #0a1220;color:var(--text)}.T .c{font-weight:700;letter-spacing:.04em}.T .e{color:var(--green)}.T .x{color:var(--amber)}.T .dm{color:var(--lo);font-size:.6rem}
+.cd{font-family:var(--mono);font-size:1.8rem;font-weight:700;color:var(--amber);text-align:center;padding:4px 0;text-shadow:0 0 16px var(--amber2)}
+.cl{font-size:.58rem;text-align:center;color:var(--lo);text-transform:uppercase;letter-spacing:.1em}
+.sb{background:var(--panel2);border:1px solid var(--border);color:var(--lo);font-family:var(--mono);font-size:.58rem;padding:2px 8px;border-radius:2px;cursor:pointer;margin-top:3px;transition:.15s;text-transform:uppercase;letter-spacing:.06em}.sb:hover{border-color:var(--cyan);color:var(--cyan)}
+.cr{display:flex;gap:7px;padding:3px 0;font-size:.66rem;border-bottom:1px solid #0a1220;align-items:flex-start}.cr:last-child{border:none}
+.crd{min-width:70px;font-weight:600;color:var(--amber);font-size:.62rem;flex-shrink:0}.crt{color:var(--text);flex:1}.crt b{color:var(--hi)}
+.ft{display:flex;flex-wrap:wrap;gap:3px;margin:5px 0}
+.ftg{font-size:.54rem;padding:2px 5px;border-radius:2px;background:var(--red2);color:var(--red);border:1px solid #ff3d3d1a;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.pn{display:none}.pn.on{display:block}
+.ftr{padding:8px 14px;text-align:center;font-size:.55rem;color:var(--lo);border-top:1px solid var(--border);background:var(--panel);letter-spacing:.04em}
+@keyframes fi{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}.pn.on .P{animation:fi .2s ease forwards}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-label">LIVE</div><div class="ticker-wrap"><div class="ticker" id="tk"></div></div></div>
+<div class="hdr"><h1>GASEOUS CLOUD v8</h1><div class="m"><span>17 POS</span><span>50/50</span><span>$100/FN ALL POSITIONS</span><span id="ck">—</span></div></div>
+<div class="nav">
+<button class="on" onclick="sw(this,'o')">Overview</button>
+<button onclick="sw(this,'e')">Ethical Base</button>
+<button onclick="sw(this,'l')">Legacy Bucket</button>
+<button onclick="sw(this,'i')">Intel & Geo</button>
+<button onclick="sw(this,'p')">Ops & Pipeline</button>
+</div>
+
+<!-- ━━━ OVERVIEW ━━━ -->
+<div class="pn on" id="o"><div class="gw">
+<div class="g g4" style="margin-bottom:5px">
+<div class="P"><div class="Ph"><h3>ETHICAL BASE</h3><span class="B Bg">ACTIVE DCA</span></div><div class="Pb"><div class="cd" style="font-size:1.5rem;color:var(--green)">50%</div><div class="cl">7 positions · $50/fn</div></div></div>
+<div class="P"><div class="Ph"><h3>LEGACY BUCKET</h3><span class="B Ba">ACTIVE DCA</span></div><div class="Pb"><div class="cd" style="font-size:1.5rem;color:var(--amber)">50%</div><div class="cl">10 positions · $50/fn</div></div></div>
+<div class="P"><div class="Ph"><h3>QUARTER REVIEW</h3><span class="B Ba">COUNTDOWN</span></div><div class="Pb"><div class="cd" id="qr">—</div><div class="cl">days to 30 jun 2026 filter review</div></div></div>
+<div class="P"><div class="Ph"><h3>QUARANTINE NODE</h3><span class="B Bg">CLEAR</span></div><div class="Pb"><div class="cd" style="font-size:1.5rem;color:var(--green)">AAA</div><div class="cl">$0 quarantine · no breach</div></div></div>
+</div>
+<div class="g g3">
+<div class="P"><div class="Ph"><h3>DCA ALLOCATION</h3><span class="B Bc">$100/FN PROPORTIONAL</span></div><div class="Pb">
+<div class="R"><span class="l">Method</span><span class="v">Auto-invest by weight</span></div>
+<div class="R"><span class="l">Ethical base</span><span class="v vg">$50/fn (50%)</span></div>
+<div class="R"><span class="l">Legacy bucket</span><span class="v va">$50/fn (50%)</span></div>
+<div class="R"><span class="l">Frequency</span><span class="v">Fortnightly</span></div>
+<div class="R"><span class="l">Portfolio fee</span><span class="v">$4.50/month</span></div>
+<div class="A Ac"><b>All 17 positions receive DCA proportionally.</b> $100/fn split across entire portfolio by target weight. Betashares Direct auto-invest. No positions excluded.</div></div></div>
+
+<div class="P"><div class="Ph"><h3>VEFI vs GBND</h3><span class="B Bb">PAIRED EXPERIMENT</span></div><div class="Pb">
+<div class="R"><span class="l">VEFI return</span><span class="v vc" id="vv">0.00%</span></div>
+<div class="R"><span class="l">GBND return</span><span class="v vc" id="gv">0.00%</span></div>
+<div class="R"><span class="l">Leader</span><span class="v" id="bl">—</span></div>
+<div class="A Agl"><b>Rule:</b> Quarterly loser loses 1% to winner. First read: 30 Jun 2026.</div></div></div>
+
+<div class="P"><div class="Ph"><h3>EXITED POSITIONS</h3><span class="B Br">FILTER ENFORCED</span></div><div class="Pb">
+<div class="R"><span class="l">FAIR</span><span class="v vr">Greenwashing</span></div>
+<div class="R"><span class="l">BNKS</span><span class="v vr">AUD hedge + fossil lending</span></div>
+<div class="R"><span class="l">ASIA</span><span class="v vr">Taiwan risk</span></div>
+<div class="R"><span class="l">TOUR</span><span class="v vr">No ETF on platform</span></div>
+<div class="A Ar"><b>Consistency:</b> Personal donations from founding directors = corporate filter link. Applied identically: Joyce/QAN, Drury/Xero.</div></div></div>
+</div>
+
+<!-- Full position table -->
+<div class="g g2" style="margin-top:5px"><div class="P gsf"><div class="Ph"><h3>ALL POSITIONS — v8 ALLOCATION</h3><span class="B Bc">17 ACTIVE · ALL RECEIVING DCA</span></div><div class="Pb" style="overflow-x:auto">
+<table class="T"><thead><tr><th>CODE</th><th>NAME</th><th>BUCKET</th><th>WT</th><th>$/FN</th><th>NOTE</th></tr></thead><tbody>
+<tr><td class="c e">ETHI</td><td>Global Sustainability Leaders</td><td class="dm">Ethical</td><td>20%</td><td>$20.00</td><td class="dm">Return-seeking · defence acknowledged</td></tr>
+<tr><td class="c e">AEF</td><td>Australian Ethical Investment</td><td class="dm">Ethical</td><td>5%</td><td>$5.00</td><td class="dm">Pure-play · 50+ qtrs inflows</td></tr>
+<tr><td class="c e">NAN</td><td>Nanosonics</td><td class="dm">Ethical</td><td>5%</td><td>$5.00</td><td class="dm">Single-product risk</td></tr>
+<tr><td class="c e">FPH</td><td>Fisher & Paykel Healthcare</td><td class="dm">Ethical</td><td>5%</td><td>$5.00</td><td class="dm">NZD · respiratory care</td></tr>
+<tr><td class="c e">PME</td><td>Pro Medicus</td><td class="dm">Ethical</td><td>5%</td><td>$5.00</td><td class="dm">Visage 7 SaaS · US hospitals</td></tr>
+<tr><td class="c e">VEFI</td><td>Vanguard Ethically Conscious Bond</td><td class="dm">Ethical</td><td>5%</td><td>$5.00</td><td class="dm">Sovereign unscreened</td></tr>
+<tr><td class="c e">GBND</td><td>Ethical Diversified Bond</td><td class="dm">Ethical</td><td>5%</td><td>$5.00</td><td class="dm">Sovereign green · 58.7% intl</td></tr>
+<tr style="border-top:1px solid var(--border2)"><td class="c x">NEM</td><td>Newmont Corp</td><td class="dm">Legacy-Struct</td><td>18%</td><td>$18.00</td><td class="dm">Permanent · 4-layer invalidation</td></tr>
+<tr><td class="c x">TOLL</td><td>Global Infrastructure</td><td class="dm">Legacy-Def</td><td>6%</td><td>$6.00</td><td class="dm">CPI-linked · stagflation</td></tr>
+<tr><td class="c x">XMET</td><td>Energy Transition Metals</td><td class="dm">Legacy-Struct</td><td>4%</td><td>$4.00</td><td class="dm">Triangle thesis · CN pricing</td></tr>
+<tr><td class="c x">AAA</td><td>High Interest Cash</td><td class="dm">Legacy-Quar</td><td>4%</td><td>$4.00</td><td class="dm">Quarantine node</td></tr>
+<tr><td class="c x">QAN</td><td>Qantas Airways</td><td class="dm">Legacy-Rec</td><td>4%</td><td>$4.00</td><td class="dm">Gulf airspace · domestic base</td></tr>
+<tr><td class="c x">QFN</td><td>Australian Financials</td><td class="dm">Legacy-Rec</td><td>4%</td><td>$4.00</td><td class="dm">Big-four · RBA path</td></tr>
+<tr><td class="c x">DRIV</td><td>EV & Future Mobility</td><td class="dm">Legacy-Trans</td><td>4%</td><td>$4.00</td><td class="dm">BYD 8.5% · Taiwan</td></tr>
+<tr><td class="c x">BEN</td><td>Bendigo Bank</td><td class="dm">Legacy-Rec</td><td>3%</td><td>$3.00</td><td class="dm">Infosys/Genpact · NPS</td></tr>
+<tr><td class="c x">DRUG</td><td>Global Healthcare (Hdg)</td><td class="dm">Legacy-Def</td><td>3%</td><td>$3.00</td><td class="dm">Beta 0.36 · inelastic</td></tr>
+<tr><td class="c x">FLT</td><td>Flight Centre</td><td class="dm">Legacy-Rec</td><td>1%</td><td>$1.00</td><td class="dm">Post buy-back · sub-$11</td></tr>
+<tr style="border-top:1px solid var(--border2);font-weight:700"><td></td><td>TOTAL</td><td></td><td>100%</td><td>$100.00</td><td></td></tr>
+</tbody></table></div></div></div>
+
+</div></div>
+
+<!-- ━━━ ETHICAL BASE ━━━ -->
+<div class="pn" id="e"><div class="gw"><div class="g g3">
+<div class="P gs2"><div class="Ph"><h3>ETHICAL BASE POSITIONS</h3><span class="B Bg">50% · $50/FN DCA</span></div><div class="Pb">
+<div class="R"><span class="l"><b class="vg">ETHI</b> Global Sustainability Leaders</span><span class="v vg">20% · $20/fn</span></div><div style="font-size:.58rem;color:var(--lo);padding:0 0 3px">Return-seeking. Defence-link acknowledged — retained for performance not values. ~200 co, RIAA.</div>
+<div class="R"><span class="l"><b class="vg">AEF</b> Australian Ethical Investment</span><span class="v vg">5% · $5/fn</span></div><div style="font-size:.58rem;color:var(--lo);padding:0 0 3px">Pure-play. FUM $13.57B. First AU super to divest all UN Database companies.</div>
+<div class="R"><span class="l"><b class="vg">NAN</b> Nanosonics</span><span class="v vg">5% · $5/fn</span></div><div style="font-size:.58rem;color:var(--lo);padding:0 0 3px">Infection prevention — trophon ultrasound disinfection. Single-product risk.</div>
+<div class="R"><span class="l"><b class="vg">FPH</b> Fisher & Paykel Healthcare</span><span class="v vg">5% · $5/fn</span></div><div style="font-size:.58rem;color:var(--lo);padding:0 0 3px">Respiratory care. Humidifiers, breathing circuits, nasal high flow. NZ dual-listed.</div>
+<div class="R"><span class="l"><b class="vg">PME</b> Pro Medicus</span><span class="v vg">5% · $5/fn</span></div><div style="font-size:.58rem;color:var(--lo);padding:0 0 3px">Medical imaging SaaS (Visage 7). Zero political donation footprint confirmed.</div>
+<div class="R"><span class="l"><b class="vg">VEFI</b> Vanguard Ethically Conscious Bond</span><span class="v vg">5% · $5/fn</span></div><div style="font-size:.58rem;color:var(--lo);padding:0 0 3px">Global aggregate bond. Known limitation: sovereign bonds unscreened. MER 0.26%.</div>
+<div class="R"><span class="l"><b class="vg">GBND</b> Ethical Diversified Bond</span><span class="v vg">5% · $5/fn</span></div><div style="font-size:.58rem;color:var(--lo);padding:0 0 3px">Sovereign green bonds (FR, EU, IT, DE). 58.7% international.</div>
+</div></div>
+<div class="P"><div class="Ph"><h3>HEALTH INDICATORS</h3><span class="B Bc">6.13</span></div><div class="Pb">
+<div class="R"><span class="l">AEF inflows</span><span class="v vg">50+ qtrs ✓</span></div>
+<div class="R"><span class="l">NAN pipeline</span><span class="v">Single-product</span></div>
+<div class="R"><span class="l">PME contracts</span><span class="v vg">Growth intact</span></div>
+<div class="R"><span class="l">FPH demand</span><span class="v">Normalising</span></div>
+<div class="R"><span class="l">ETHI defence</span><span class="v va">Acknowledged</span></div>
+<div class="R"><span class="l">VEC database</span><span class="v va">Offline · resolved</span></div>
+<div class="A Ag"><b>Invalidation:</b> Tier 1/2 → freeze DCA → source verify → liquidate → quarantine AAA → post-mortem → replace. No grey zone.</div>
+</div></div>
+<div class="P gsf"><div class="Ph"><h3>ETHICAL FILTER CRITERIA</h3><span class="B Br">APPLIED CONSISTENTLY</span></div><div class="Pb">
+<div class="ft"><span class="ftg">Defence / military</span><span class="ftg">Fossil fuels</span><span class="ftg">Factory farming</span><span class="ftg">Gambling</span><span class="ftg">Indigenous rights</span><span class="ftg">Worker exploitation</span><span class="ftg">Political donations</span><span class="ftg">General harm</span></div>
+<div class="A Ar"><b>ILUA:</b> Process rights only (no royalties, no equity) = fail. Personal donations from founding directors = corporate link. Applied identically: Joyce/QAN, Drury/Xero.</div>
+</div></div>
+</div></div></div>
+
+<!-- ━━━ LEGACY BUCKET ━━━ -->
+<div class="pn" id="l"><div class="gw"><div class="g g3">
+<div class="P"><div class="Ph"><h3>NEM — NEWMONT 18%</h3><span class="B Bgl" id="nb">STRUCTURAL HOLD</span></div><div class="Pb">
+<div class="R"><span class="l">Gold spot</span><span class="v" id="gp">~$4,690</span></div>
+<div class="R"><span class="l">AISC guidance</span><span class="v">$1,680/oz</span></div>
+<div class="R"><span class="l">Margin</span><span class="v vg">~$3,010/oz</span></div>
+<div class="R"><span class="l">DCA</span><span class="v va">$18.00/fn</span></div>
+<div class="R"><span class="l">Electrification</span><span class="v">Cat 793 XE · 10 Tanami</span></div>
+<div class="R"><span class="l">Q1 earnings</span><span class="v va">23 Apr (after US)</span></div>
+<div class="A Agl"><b>L1</b> Exit gold: CB reversal OR USD&gt;65% (triple regime change). <b>L2</b> Monitor: 3Q declining CB, USD&gt;60%, gold&lt;$2.5k. <b>L3</b> AISC&gt;15% 2Q→PMGOLD. <b>L4</b> AISC&lt;5%+electrification→re-enter.</div>
+<button class="sb" onclick="sA()">▶ SIM AISC +18%</button></div></div>
+
+<div class="P"><div class="Ph"><h3>DRIV — EV 4%</h3><span class="B Bg" id="db">INTACT</span></div><div class="Pb">
+<div class="R"><span class="l">Taiwan risk</span><span class="v vg" id="tw">STABLE</span></div>
+<div class="R"><span class="l">BYD in fund</span><span class="v">8.5%</span></div>
+<div class="R"><span class="l">DCA</span><span class="v va">$4.00/fn</span></div>
+<div class="R"><span class="l">EV share Mar 26</span><span class="v vg">14.6% (2× YoY)</span></div>
+<div class="R"><span class="l">Road user charge</span><span class="v vg">Shelved</span></div>
+<div class="R"><span class="l">FBT exemption</span><span class="v vg">Preserved</span></div>
+<div class="A Ag"><b>Exit:</b> PLA movement→reassess. <b>2+:</b> RUC · FBT · fossil subs · CN tariffs · oil&lt;$70 3mo.</div>
+<button class="sb" onclick="sT()">▶ SIM TAIWAN</button></div></div>
+
+<div class="P"><div class="Ph"><h3>FLT — FLIGHT CENTRE 1%</h3><span class="B Ba" id="fb">POST-FLOOR</span></div><div class="Pb">
+<div class="R"><span class="l">Price</span><span class="v" id="fp">~$11.28</span></div>
+<div class="R"><span class="l">DCA</span><span class="v va">$1.00/fn</span></div>
+<div class="R"><span class="l">Buy-back</span><span class="v va">Exp 28 Apr · <span id="fd">8d</span></span></div>
+<div class="R"><span class="l">Hormuz talks</span><span class="v vr" id="hz">NO</span></div>
+<div class="R"><span class="l">Type</span><span class="v va">Defensive (FY25 miss)</span></div>
+<div class="A Aa"><b>Scale-up:</b> Post-expiry &lt;$11 AND Hormuz confirmed → assess. Defensive ≠ QAN strength.</div>
+<button class="sb" onclick="sH()">▶ TOGGLE HORMUZ</button></div></div>
+
+<div class="P"><div class="Ph"><h3>QAN — QANTAS 4%</h3><span class="B Ba">RECOVERY EXT</span></div><div class="Pb">
+<div class="R"><span class="l">H1 FY26</span><span class="v">$1.46B PBT (+5%)</span></div>
+<div class="R"><span class="l">DCA</span><span class="v va">$4.00/fn</span></div>
+<div class="R"><span class="l">Capital returns</span><span class="v">$450M pre-conflict</span></div>
+<div class="R"><span class="l">Loyalty</span><span class="v vg">18.3M members</span></div>
+<div class="R"><span class="l">Gate</span><span class="v va">Gulf aviation (Dubai)</span></div>
+<div class="A Aa"><b>Strongest recovery.</b> Strength buy-back. Domestic base floor. Gulf airspace + confidence = sequential gates.</div></div></div>
+
+<div class="P"><div class="Ph"><h3>RBA & MACRO</h3><span class="B Br">UPGRADED</span></div><div class="Pb">
+<div class="R"><span class="l">Cash rate</span><span class="v vr">4.35%</span></div>
+<div class="R"><span class="l">Westpac</span><span class="v vr">4.85% by Aug</span></div>
+<div class="R"><span class="l">Citi</span><span class="v vr">4.60% by Jun</span></div>
+<div class="R"><span class="l">MI inflation Mar</span><span class="v vr">+1.3% 24yr record</span></div>
+<div class="R"><span class="l">Confidence</span><span class="v vr">Lowest since 1973</span></div>
+<div class="A Ar"><b>QFN/BEN:</b> +NIM but credit stress. <b>GBND:</b> 58.7% intl insulation. 3 events: 29 Apr CPI · May RBA · 12 May budget.</div></div></div>
+
+<div class="P"><div class="Ph"><h3>BEN — BENDIGO 3%</h3><span class="B Ba">NPS RISK</span></div><div class="Pb">
+<div class="R"><span class="l">Restructure</span><span class="v">7yr Infosys · 6yr Genpact</span></div>
+<div class="R"><span class="l">DCA</span><span class="v va">$3.00/fn</span></div>
+<div class="R"><span class="l">Jobs</span><span class="v vr">~1,000 (FSU)</span></div>
+<div class="R"><span class="l">Market</span><span class="v vg">Rally (cost-out)</span></div>
+<div class="R"><span class="l">Risk</span><span class="v va">NPS erosion</span></div>
+<div class="A Aa"><b>June flag:</b> Community model = service not price. Offshoring = moat threat. FSU: no different to majors.</div></div></div>
+</div></div></div>
+
+<!-- ━━━ INTEL & GEO ━━━ -->
+<div class="pn" id="i"><div class="gw"><div class="g g3">
+<div class="P gs2"><div class="Ph"><h3>GEOPOLITICAL WATCH</h3><span class="B Br">ACTIVE ALERTS</span></div><div class="Pb">
+<div class="R"><span class="l">Hormuz</span><span class="v vr">CLOSED · ~10%</span></div>
+<div class="R"><span class="l">Bab al-Mandeb</span><span class="v va">Formally threatened</span></div>
+<div class="R"><span class="l">Lebanon</span><span class="v vr">INVASION 16 Mar</span></div>
+<div class="R"><span class="l">Allied fracture</span><span class="v vr">Trump named AU</span></div>
+<div class="R"><span class="l">Saudi normalisation</span><span class="v" style="color:var(--lo)">DEAD</span></div>
+<div class="R"><span class="l">Taiwan</span><span class="v vg">Stable</span></div>
+<div class="R"><span class="l">US opposition</span><span class="v va">43% favour aid cut</span></div>
+<div class="R"><span class="l">Islamabad talks</span><span class="v vr">No deal</span></div>
+<div class="R"><span class="l">Ceasefire</span><span class="v va">2-week · fragile</span></div>
+<div class="A Ar"><b>Double chokepoint:</b> Velayati stated Bab al-Mandeb = Hormuz. Trigger: Houthi Red Sea blockade. SocGen C: oil avg $150, spike $200.</div></div></div>
+
+<div class="P"><div class="Ph"><h3>OIL & COMMODITIES</h3><span class="B Br">ELEVATED</span></div><div class="Pb">
+<div class="R"><span class="l">Brent futures</span><span class="v va">~$107-109</span></div>
+<div class="R"><span class="l">Dated Brent</span><span class="v vr">$141 (2008)</span></div>
+<div class="R"><span class="l">Spread</span><span class="v vr">~$32</span></div>
+<div class="R"><span class="l">Gold</span><span class="v vgl">~$4,690</span></div>
+<div class="R"><span class="l">AU diesel</span><span class="v vr">$3.23/L</span></div>
+<div class="R"><span class="l">AU petrol</span><span class="v va">$2.38/L</span></div>
+<div class="A Ar"><b>Diesel lag:</b> Singapore gasoil benchmark. Partial Hormuz reopening doesn't normalise until inputs recover.</div></div></div>
+
+<div class="P"><div class="Ph"><h3>AU FUEL SECURITY</h3><span class="B Br">DECLINING</span></div><div class="Pb">
+<div class="R"><span class="l">Petrol</span><span class="v va">38d ↓1</span></div>
+<div class="R"><span class="l">Diesel</span><span class="v vg">31d ↑2</span></div>
+<div class="R"><span class="l">Jet fuel</span><span class="v vr">28d ↓2</span></div>
+<div class="R"><span class="l">Direction</span><span class="v vr">Petrol+jet declining</span></div>
+<div class="A Ar"><b>AIP:</b> End-April cliff if Hormuz stays closed. Albanese→Singapore. 57 tankers. May "less certain."</div></div></div>
+
+<div class="P"><div class="Ph"><h3>SCENARIO 6</h3><span class="B Br">CONFIRMED</span></div><div class="Pb">
+<div class="R"><span class="l">Katz</span><span class="v vr">Litani zone</span></div>
+<div class="R"><span class="l">Smotrich</span><span class="v vr">"Change borders"</span></div>
+<div class="R"><span class="l">Model</span><span class="v vr">Rafah/Beit Hanoun</span></div>
+<div class="R"><span class="l">Window</span><span class="v va">Now→mid-2027</span></div>
+<div class="A Ar"><b>Read:</b> QAN/FLT 3-5yr. NEM validated. DRIV/XMET strengthened. Re-anchor Hormuz-specific.</div></div></div>
+
+<div class="P"><div class="Ph"><h3>TRIANGLE THESIS</h3><span class="B Bgl">4 FRONTS</span></div><div class="Pb">
+<div class="R"><span class="l">1. Hormuz</span><span class="v vr">Iran toll regime</span></div>
+<div class="R"><span class="l">2. Venezuela</span><span class="v va">OFAC CN excluded</span></div>
+<div class="R"><span class="l">3. Rare earths</span><span class="v va">CN FDPR applied</span></div>
+<div class="R"><span class="l">4. Tankers</span><span class="v vr">Bessent on record</span></div>
+<div class="R"><span class="l">+ Helium</span><span class="v va">Qatar 3-5yr offline</span></div>
+<div class="A Agl"><b>Bessent:</b> "CN tankers will not carry Iranian oil." Resource contestation confirmed institutional.</div></div></div>
+</div></div></div>
+
+<!-- ━━━ OPS & PIPELINE ━━━ -->
+<div class="pn" id="p"><div class="gw"><div class="g g3">
+<div class="P gs2"><div class="Ph"><h3>KEY DATES</h3><span class="B Ba">OPS</span></div><div class="Pb">
+<div class="cr"><span class="crd">23 APR</span><span class="crt"><b>NEM Q1 earnings</b> — AISC vs $1,680. Layer 3 test.</span></div>
+<div class="cr"><span class="crd">28 APR</span><span class="crt"><b>FLT buy-back expiry</b> — floor removed. Sub-$11 watch.</span></div>
+<div class="cr"><span class="crd">29 APR</span><span class="crt"><b>Q1 CPI</b> — diesel lag bomb. Feeds May RBA.</span></div>
+<div class="cr"><span class="crd">MAY</span><span class="crt"><b>RBA meeting</b> — 4.60% near-certain.</span></div>
+<div class="cr"><span class="crd">12 MAY</span><span class="crt"><b>Budget</b> — LNG super-profits / PRRT.</span></div>
+<div class="cr"><span class="crd">30 JUN</span><span class="crt"><b>Quarter review</b> — legacy filter. VEFI vs GBND.</span></div>
+<div class="cr"><span class="crd">01 JUL</span><span class="crt"><b>Virgin hedge cliff</b> — aviation pain transmission.</span></div>
+<div class="cr"><span class="crd">NOV 26</span><span class="crt"><b>US midterms</b> — S6 window. CN RE suspension ends.</span></div>
+<div class="cr"><span class="crd">MAY 28</span><span class="crt"><b>AU election</b> — allied fracture trigger.</span></div>
+</div></div>
+
+<div class="P"><div class="Ph"><h3>SECTOR SCANS</h3><span class="B Ba">DRY HOLES</span></div><div class="Pb">
+<div class="R"><span class="l">Renewable energy</span><span class="v vg">Done · Lynas(DoD)</span></div>
+<div class="R"><span class="l">Comms/tech</span><span class="v vg">Done · Xero(Drury)</span></div>
+<div class="R"><span class="l">Water</span><span class="v vg">Done · no ETF</span></div>
+<div class="R"><span class="l">Sust. materials</span><span class="v vr">Dry hole</span></div>
+<div class="R"><span class="l">Ethical finance</span><span class="v vr">Dry (AEF only)</span></div>
+<div class="R"><span class="l">Sust. food</span><span class="v vr">Dry (WOA distress)</span></div>
+<div class="R"><span class="l">Bioethanol</span><span class="v vr">Dry (no listed)</span></div>
+<div class="R"><span class="l">Diagnostics</span><span class="v" style="color:var(--lo)">Skipped</span></div>
+<div class="A Aa"><b>ASX ethical universe is thin.</b> Beyond 17 = blank page. Build Q3 2026.</div></div></div>
+
+<div class="P"><div class="Ph"><h3>IBKR WATCHLIST</h3><span class="B Bb">FLAGGING</span></div><div class="Pb">
+<div class="R"><span class="l"><b class="vc">BYD</b></span><span class="v">EV · EX5 intel</span></div>
+<div class="R"><span class="l"><b class="vc">Copper</b></span><span class="v">Transition backbone</span></div>
+<div class="R"><span class="l"><b class="vc">Linde</b></span><span class="v">$231B · helium · JPM OW</span></div>
+<div class="R"><span class="l"><b class="vc">TSMC/SEMI</b></span><span class="v">Semicon · Taiwan risk</span></div>
+<div class="A Ac"><b>Triangle positions.</b> Account not opened. Trigger discipline.</div></div></div>
+
+<div class="P"><div class="Ph"><h3>HNDQ — TACTICAL</h3><span class="B Bb">SEPARATE</span></div><div class="Pb">
+<div class="R"><span class="l">Vehicle</span><span class="v vc">HNDQ Nasdaq 100</span></div>
+<div class="R"><span class="l">VIX trigger</span><span class="v">Below ~22</span></div>
+<div class="R"><span class="l">Nasdaq</span><span class="v">Support holding</span></div>
+<div class="R"><span class="l">Geo</span><span class="v">Tariff rollback</span></div>
+<div class="A Ac"><b>Not main thesis.</b> All 3 triggers must align. Patient watch.</div></div></div>
+
+<div class="P"><div class="Ph"><h3>PROMPTS</h3><span class="B Bc">14</span></div><div class="Pb">
+<div class="R"><span class="l">6.1</span><span class="v">Full Scan</span></div>
+<div class="R"><span class="l">6.2</span><span class="v">Conflict Status</span></div>
+<div class="R"><span class="l">6.3</span><span class="v">NEM / Gold</span></div>
+<div class="R"><span class="l">6.4</span><span class="v">RBA / Rates</span></div>
+<div class="R"><span class="l">6.5</span><span class="v">Aviation Recovery</span></div>
+<div class="R"><span class="l">6.6</span><span class="v">DRIV / EV</span></div>
+<div class="R"><span class="l">6.7</span><span class="v">FLT Post-Floor</span></div>
+<div class="R"><span class="l">6.8</span><span class="v">Taiwan / DRIV</span></div>
+<div class="R"><span class="l">6.9</span><span class="v">Scenario 6</span></div>
+<div class="R"><span class="l">6.10</span><span class="v">Aviation Reassess</span></div>
+<div class="R"><span class="l">6.11</span><span class="v">News Assessment</span></div>
+<div class="R"><span class="l">6.12</span><span class="v">Position Deep-Dive</span></div>
+<div class="R"><span class="l">6.13</span><span class="v">Ethical Health</span></div>
+<div class="R"><span class="l">6.14</span><span class="v">Legacy Quarter</span></div>
+</div></div>
+</div></div></div>
+
+<div class="ftr">GASEOUS CLOUD v8 OPS CENTRE · v8 OPUS CANONICAL · ALL POSITIONS ACTIVE DCA · NOT FINANCIAL ADVICE · 20 APR 2026</div>
+
+<script>
+let S={g:4690,na:1680,ng:1680,fp:11.28,fe:'2026-04-28',hz:false,tw:'stable',vf:0,gb:0};
+function dt(d){return Math.ceil((new Date(d)-new Date())/864e5)}
+function r(){
+document.getElementById('ck').textContent=new Date().toLocaleString('en-AU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+let q=dt('2026-06-30');document.getElementById('qr').textContent=q>0?q:'NOW';
+let f=dt(S.fe);document.getElementById('fd').textContent=f>0?f+'d':'EXP';
+document.getElementById('fp').textContent='~$'+S.fp.toFixed(2);
+document.getElementById('hz').textContent=S.hz?'YES':'NO';document.getElementById('hz').className='v '+(S.hz?'vg':'vr');
+let p=((S.na-S.ng)/S.ng*100),n=document.getElementById('nb');
+if(p>15){n.textContent='LAYER 3';n.className='B Br'}else if(p>8){n.textContent='LAYER 2';n.className='B Ba'}else{n.textContent='HOLD';n.className='B Bgl'}
+document.getElementById('gp').textContent='~$'+S.g.toFixed(0);
+document.getElementById('tw').textContent=S.tw.toUpperCase();
+let d=document.getElementById('db');
+if(S.tw==='critical'){d.textContent='EXIT';d.className='B Br';document.getElementById('tw').className='v vr'}
+else if(S.tw==='elevated'){d.textContent='ELEVATED';d.className='B Ba';document.getElementById('tw').className='v va'}
+else{d.textContent='INTACT';d.className='B Bg';document.getElementById('tw').className='v vg'}
+document.getElementById('vv').textContent=S.vf.toFixed(2)+'%';
+document.getElementById('gv').textContent=S.gb.toFixed(2)+'%';
+let df=S.vf-S.gb;document.getElementById('bl').innerHTML=df>0?'<span class="vg">VEFI</span>':df<0?'<span class="va">GBND</span>':'<span>TIED</span>'}
+function sA(){S.na=S.ng*1.18;r()}function sT(){S.tw=S.tw==='stable'?'critical':S.tw==='critical'?'elevated':'stable';r()}function sH(){S.hz=!S.hz;r()}
+function sw(b,id){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pn').forEach(x=>x.classList.remove('on'));document.getElementById(id).classList.add('on')}
+let ti=[['GOLD','~$4,690','u'],['BRENT','~$108','u'],['RBA','4.35%',''],['HORMUZ','CLOSED','d'],['BAB','THREATENED','d'],['LEBANON','INVASION','d'],['TAIWAN','STABLE','u'],['EV SHARE','14.6%','u'],['BYD','#3 AU','u'],['DIESEL','$3.23','d'],['PETROL','$2.38','d'],['CONFIDENCE','1973 LOW','d'],['FLT EXP','28 APR',''],['CPI','29 APR',''],['BUDGET','12 MAY',''],['QTR REV','30 JUN','']];
+let h='';for(let j=0;j<2;j++)ti.forEach(([k,v,c])=>h+='<span class="ti"><span>'+k+'</span><span class="v '+(c==='u'?'u':c==='d'?'d':'')+'">'+v+'</span><span class="s">│</span></span>');
+document.getElementById('tk').innerHTML=h;
+r();setInterval(function(){S.vf+=(Math.random()-.5)*.02;S.gb+=(Math.random()-.5)*.015;r()},5000);
+setInterval(function(){document.getElementById('ck').textContent=new Date().toLocaleString('en-AU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})},1000);
+</script>
+</body></html>
